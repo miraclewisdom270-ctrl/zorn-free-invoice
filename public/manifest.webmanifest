@@ -1,0 +1,19 @@
+{
+  "name": "InvoiceForge — Free Invoice Generator",
+  "short_name": "InvoiceForge",
+  "description": "Create professional invoices free in your browser and download them as PDF.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "lang": "en",
+  "categories": ["business", "productivity", "finance"],
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

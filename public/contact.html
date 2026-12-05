@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — InvoiceForge</title>
+  <meta name="description" content="Contact InvoiceForge. Email, WhatsApp, or send a message about bugs, features, or questions about the free invoice generator." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div><strong>InvoiceForge</strong><span class="brand-sub">Free invoice generator</span></div>
+    </div>
+    <nav class="actions"><a class="btn ghost" href="index.html">Invoice tool</a></nav>
+  </header>
+  <nav class="subnav">
+    <a href="index.html">Invoice tool</a>
+    <a href="blog.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="doc">
+    <article>
+      <h1>Contact</h1>
+      <p class="doc-meta">Based in Nigeria (West Africa Time). I usually reply within 1–2 business days.</p>
+
+      <p>Have a question, found a bug, or want to suggest a feature? I'd like to hear it. There's no support ticket system here — your message comes straight to me.</p>
+
+      <div class="contact-methods">
+        <a class="btn primary" href="mailto:enukasolomon@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://wa.me/2347081928521" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+      <p><strong>Email:</strong> <a href="mailto:enukasolomon@gmail.com">enukasolomon@gmail.com</a></p>
+
+      <h2>Send a message</h2>
+      <p>Your message goes straight to my private dashboard. If the form isn't working, email me directly at the address above.</p>
+      <form class="contact-form" id="contactForm">
+        <label>Your name<input id="cfName" type="text" required maxlength="120" placeholder="Your name" /></label>
+        <label>Your email<input id="cfEmail" type="email" required maxlength="200" placeholder="you@example.com" /></label>
+        <label>Message<textarea id="cfMsg" rows="5" required maxlength="4000" placeholder="How can I help?"></textarea></label>
+        <input type="text" id="cfWebsite" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <button type="submit" class="btn primary" id="cfSubmit">Send message</button>
+        <p id="cfStatus" class="callout" hidden></p>
+      </form>
+
+      <h2>Before you write</h2>
+      <ul>
+        <li><strong>Lost invoices?</strong> Your invoices are saved in your browser only. Clearing browser data removes them, and I can't recover them.</li>
+        <li><strong>PDF problems?</strong> Use "Download PDF" and choose "Save as PDF" in the print dialog. Try Chrome or Edge if another browser misbehaves.</li>
+        <li><strong>Business enquiries?</strong> Mention the site name in the subject so I spot it.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>InvoiceForge</strong> — free invoice generator. Your invoice data stays in your browser.</p>
+    <p class="footer-links">
+      <a href="index.html">Invoice tool</a> · <a href="blog.html">Guides</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+      <a href="cookies.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="refund.html">Refunds</a>
+    </p>
+    <p class="footer-links">© <span id="year"></span> Solomon. All rights reserved.</p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var contactForm = document.getElementById('contactForm');
+    var cfStatus = document.getElementById('cfStatus');
+    var cfSubmit = document.getElementById('cfSubmit');
+
+    function showStatus(msg, ok) {
+      cfStatus.textContent = msg;
+      cfStatus.hidden = false;
+      cfStatus.style.background = ok ? '#f0fdf4' : '#fef2f2';
+      cfStatus.style.borderColor = ok ? '#bbf7d0' : '#fecaca';
+      cfStatus.style.color = ok ? '#166534' : '#b91c1c';
+    }
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('cfName').value.trim();
+      var email = document.getElementById('cfEmail').value.trim();
+      var message = document.getElementById('cfMsg').value.trim();
+      var website = document.getElementById('cfWebsite').value;
+
+      cfSubmit.disabled = true;
+      cfSubmit.textContent = 'Sending…';
+
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, message: message, website: website })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) throw new Error((data && data.error) || 'Could not send your message.');
+            return data;
+          });
+        })
+        .then(function () {
+          contactForm.reset();
+          showStatus('Thanks! Your message was sent. I usually reply within 1–2 business days.', true);
+        })
+        .catch(function () {
+          var subject = encodeURIComponent('InvoiceForge enquiry from ' + name);
+          var body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+          showStatus('The form could not send. Opening your email app so you can send it directly…', false);
+          window.location.href = 'mailto:enukasolomon@gmail.com?subject=' + subject + '&body=' + body;
+        })
+        .finally(function () {
+          cfSubmit.disabled = false;
+          cfSubmit.textContent = 'Send message';
+        });
+    });
+  </script>
+  <script src="track.js" defer></script>
+</body>
+</html>

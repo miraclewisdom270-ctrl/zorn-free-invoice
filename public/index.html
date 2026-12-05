@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Invoice Generator — Create & Download Invoices Instantly</title>
+  <meta name="description" content="Create professional invoices for free in your browser. Add your logo details, line items, tax and discount, then download as PDF. No sign-up, no watermark." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div>
+        <strong>InvoiceForge</strong>
+        <span class="brand-sub">Free invoice generator</span>
+      </div>
+    </div>
+    <nav class="actions">
+      <button type="button" class="btn ghost" id="btnNew">New</button>
+      <button type="button" class="btn ghost" id="btnLoad">Load</button>
+      <button type="button" class="btn ghost" id="btnSave">Save</button>
+      <button type="button" class="btn primary" id="btnPrint">Download PDF</button>
+    </nav>
+  </header>
+  <nav class="subnav">
+    <a href="index.html">Invoice tool</a>
+    <a href="blog.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="layout">
+    <section class="editor" aria-label="Invoice editor">
+      <div class="field-group">
+        <h2>Your business</h2>
+        <label>Business name<input id="bizName" type="text" placeholder="Your name or company" value="Your Business" /></label>
+        <label>Email<input id="bizEmail" type="email" placeholder="enukasolomon@gmail.com" /></label>
+        <label>Phone<input id="bizPhone" type="text" placeholder="+234 ..." /></label>
+        <label>Address<textarea id="bizAddress" rows="2" placeholder="Street, city, country"></textarea></label>
+      </div>
+
+      <div class="field-group">
+        <h2>Bill to</h2>
+        <label>Client name<input id="clientName" type="text" placeholder="Client or company" /></label>
+        <label>Client email<input id="clientEmail" type="email" placeholder="client@example.com" /></label>
+        <label>Client address<textarea id="clientAddress" rows="2" placeholder="Street, city, country"></textarea></label>
+      </div>
+
+      <div class="field-group">
+        <h2>Invoice details</h2>
+        <div class="grid-2">
+          <label>Invoice #<input id="invNumber" type="text" /></label>
+          <label>Currency
+            <select id="currency">
+              <option value="USD">USD $</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="NGN" selected>NGN ₦</option>
+              <option value="INR">INR ₹</option>
+              <option value="CAD">CAD $</option>
+              <option value="AUD">AUD $</option>
+            </select>
+          </label>
+          <label>Issue date<input id="invDate" type="date" /></label>
+          <label>Due date<input id="dueDate" type="date" /></label>
+          <label>Tax %<input id="taxRate" type="number" min="0" step="0.1" value="0" /></label>
+          <label>Discount %<input id="discountRate" type="number" min="0" step="0.1" value="0" /></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <h2>Line items</h2>
+        <div class="items" id="items"></div>
+        <button type="button" class="btn ghost small" id="btnAddItem">+ Add item</button>
+      </div>
+
+      <div class="field-group">
+        <h2>Notes &amp; payment</h2>
+        <label>Notes<textarea id="notes" rows="2" placeholder="Thank you for your business!"></textarea></label>
+        <label>Payment instructions<textarea id="payment" rows="2" placeholder="Bank name, account number, or payment link"></textarea></label>
+      </div>
+    </section>
+
+    <section class="preview-wrap" aria-label="Invoice preview">
+      <div class="preview-tip">Live preview — this is what downloads as PDF</div>
+      <div class="invoice" id="invoice"></div>
+      <div class="ad-slot" aria-hidden="true">
+        <span>Ad space — put Google AdSense here to earn</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>InvoiceForge</strong> — free invoice generator. Your invoice data stays in your browser. <a href="#" id="btnClearAll">Clear all saved data</a></p>
+    <p class="footer-links">
+      <a href="index.html">Invoice tool</a> · <a href="blog.html">Guides</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+      <a href="cookies.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="refund.html">Refunds</a>
+    </p>
+    <p class="footer-links">© <span id="year"></span> Solomon. All rights reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script>document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());</script>
+  <script src="track.js" defer></script>
+</body>
+</html>

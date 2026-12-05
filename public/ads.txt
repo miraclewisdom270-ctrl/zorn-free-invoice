@@ -1,0 +1,3 @@
+# InvoiceForge — Google AdSense
+# After AdSense approval, replace pub-XXXXXXXXXXXXXXXX with your own publisher ID.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

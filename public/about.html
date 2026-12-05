@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — InvoiceForge</title>
+  <meta name="description" content="InvoiceForge is a free, private invoice generator built for freelancers and small businesses. Learn who runs it, how it works, and how your data is handled." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div><strong>InvoiceForge</strong><span class="brand-sub">Free invoice generator</span></div>
+    </div>
+    <nav class="actions"><a class="btn ghost" href="index.html">Invoice tool</a></nav>
+  </header>
+  <nav class="subnav">
+    <a href="index.html">Invoice tool</a>
+    <a href="blog.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="doc">
+    <article>
+      <h1>About InvoiceForge</h1>
+      <p class="doc-meta">Last updated: December 2026</p>
+
+      <p>Hi, I'm <strong>Solomon</strong>. I build simple, free tools for people who work for themselves.</p>
+
+      <p>InvoiceForge started because I kept seeing the same problem. Freelancers and small business owners were losing money — not because clients refused to pay, but because their invoices were late, inconsistent, or simply looked unprofessional. The tools that promised to fix it either charged a monthly fee or stamped a watermark across your own invoice.</p>
+
+      <h2>What this site does</h2>
+      <p>InvoiceForge lets you create a clean, professional invoice in your browser, add your line items, tax and discount, and download it as a PDF — free, with no sign-up and no watermark. It works on a phone, tablet, or laptop.</p>
+
+      <h2>Your data stays yours</h2>
+      <p>Everything you type is saved in your own browser using <code>localStorage</code>. I don't run a server that receives your invoices, and there is no account system. That means I can't see your clients, your prices, or anything else you enter. You can wipe it all from the app whenever you like.</p>
+
+      <h2>How it stays free</h2>
+      <p>There are no fees. The site is supported by advertising. If you use an ad blocker, the tool still works exactly the same — I'm not going to hold your invoice hostage over an ad.</p>
+
+      <h2>Where I'm based</h2>
+      <p>I'm based in Nigeria and run this site as an independent project. If something is broken, confusing, or missing a feature you need, <a href="contact.html">tell me</a> — I read every message.</p>
+
+      <p><em>Thanks for using InvoiceForge.</em><br />— Solomon</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>InvoiceForge</strong> — free invoice generator. Your invoice data stays in your browser.</p>
+    <p class="footer-links">
+      <a href="index.html">Invoice tool</a> · <a href="blog.html">Guides</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+      <a href="cookies.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="refund.html">Refunds</a>
+    </p>
+    <p class="footer-links">© <span id="year"></span> Solomon. All rights reserved.</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="track.js" defer></script>
+</body>
+</html>

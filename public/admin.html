@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Owner Dashboard — InvoiceForge</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div>
+        <strong>InvoiceForge</strong>
+        <span class="brand-sub">Owner dashboard</span>
+      </div>
+    </div>
+    <nav class="actions">
+      <a class="btn ghost" href="index.html">View site</a>
+      <button class="btn ghost" id="logoutBtn" type="button" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <section id="loadingView" class="admin-card narrow">
+      <p class="muted">Checking your session…</p>
+    </section>
+
+    <section id="loginView" class="admin-card narrow" hidden>
+      <h1>Owner login</h1>
+      <p class="muted">Sign in to see messages, traffic, and downloads. This area is for the site owner only.</p>
+      <form id="loginForm" class="contact-form">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required placeholder="enukasolomon@gmail.com" /></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password" /></label>
+        <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+        <p id="loginError" class="admin-alert" hidden></p>
+      </form>
+      <p class="muted small">This page is not linked publicly and is blocked from search engines.</p>
+    </section>
+
+    <section id="dashView" hidden>
+      <div class="admin-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="muted" id="welcome">Signed in.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-label">Page views</span><strong id="statViews">—</strong><span class="stat-hint" id="statViews7">—</span></div>
+        <div class="stat-card"><span class="stat-label">PDF downloads</span><strong id="statDownloads">—</strong><span class="stat-hint" id="statDownloads7">—</span></div>
+        <div class="stat-card"><span class="stat-label">Invoices saved</span><strong id="statSaves">—</strong><span class="stat-hint" id="statSaves7">—</span></div>
+        <div class="stat-card"><span class="stat-label">Unread messages</span><strong id="statUnread">—</strong><span class="stat-hint">Contact form</span></div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-card">
+          <div class="card-head">
+            <h2>Messages</h2>
+            <div class="card-actions">
+              <button class="btn ghost small" id="refreshBtn" type="button">Refresh</button>
+              <button class="btn ghost small" id="exportBtn" type="button">Export CSV</button>
+            </div>
+          </div>
+          <div id="messagesList" class="messages"><p class="muted">Loading…</p></div>
+        </div>
+
+        <div class="admin-card">
+          <h2>Private notes</h2>
+          <textarea id="notesText" rows="7" placeholder="To-dos, ideas, reminders…"></textarea>
+          <div class="row-between">
+            <span id="notesStatus" class="muted small"></span>
+            <button class="btn primary small" id="saveNotesBtn" type="button">Save notes</button>
+          </div>
+
+          <h2 class="mt">Quick links</h2>
+          <div class="quick-links">
+            <a href="https://adsense.google.com" target="_blank" rel="noopener">Google AdSense ↗</a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console ↗</a>
+            <a href="https://app.netlify.com" target="_blank" rel="noopener">Netlify ↗</a>
+            <a href="https://analytics.google.com" target="_blank" rel="noopener">Analytics ↗</a>
+          </div>
+
+          <h2 class="mt">Traffic by page</h2>
+          <div id="pathsList" class="paths"><p class="muted small">No data yet.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

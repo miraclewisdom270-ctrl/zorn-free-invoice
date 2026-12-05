@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cookie Policy — InvoiceForge</title>
+  <meta name="description" content="How InvoiceForge uses cookies and local storage, including advertising cookies from Google AdSense and how to control them." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div><strong>InvoiceForge</strong><span class="brand-sub">Free invoice generator</span></div>
+    </div>
+    <nav class="actions"><a class="btn ghost" href="index.html">Invoice tool</a></nav>
+  </header>
+  <nav class="subnav">
+    <a href="index.html">Invoice tool</a>
+    <a href="blog.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="doc">
+    <article>
+      <h1>Cookie Policy</h1>
+      <p class="doc-meta">Last updated: December 2026</p>
+
+      <p>This policy explains how InvoiceForge uses cookies, local storage, and similar technologies, and how you can control them.</p>
+
+      <h2>1. What are cookies?</h2>
+      <p>Cookies are small text files placed on your device by a website. Local storage is a similar browser feature that lets a site save data on your device. Neither is a program, and neither can read other files on your device.</p>
+
+      <h2>2. Storage we use directly</h2>
+      <p>InvoiceForge uses your browser's <strong>localStorage</strong> to save the invoice you are working on, any invoices you choose to save, and your preferences. This is strictly functional: it is what lets your work survive a page refresh. This data stays on your device and is not sent to us. You can delete it at any time using "Clear all saved data" in the app or your browser settings.</p>
+      <p>If you sign in to the owner dashboard, a single essential cookie named <code>if_admin</code> is set. It keeps the owner signed in; it is HttpOnly, Secure, limited to this site, and expires after 8 hours. It is not used for tracking or advertising.</p>
+
+      <h2>3. Advertising cookies (third parties)</h2>
+      <p>To keep the site free, we may display advertising through <strong>Google AdSense</strong> and other third-party vendors. These vendors may place cookies on your device to:</p>
+      <ul>
+        <li>serve ads based on your prior visits to this and other websites;</li>
+        <li>measure how ads perform;</li>
+        <li>limit how often you see the same ad.</li>
+      </ul>
+      <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet. These third-party cookies are governed by the vendors' own privacy policies, not ours.</p>
+
+      <h2>4. Analytics</h2>
+      <p>We count anonymous usage events (page views, invoice downloads, and invoices saved) to understand which pages are useful. These counts are aggregate, do not use cookies, and do not identify you. We do not sell your personal information.</p>
+
+      <h2>5. Your choices</h2>
+      <ul>
+        <li><strong>Opt out of personalized ads:</strong> visit <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+        <li><strong>Opt out of many third-party vendors:</strong> visit <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">Your Online Choices</a> (EU).</li>
+        <li><strong>Block or delete cookies:</strong> use your browser's settings. Blocking all cookies may affect how some sites work, but the invoice tool itself will still function because it uses local storage, not cookies, for your data.</li>
+      </ul>
+
+      <h2>6. Consent</h2>
+      <p>If you are in a region that requires consent for advertising cookies (for example, the EEA or UK), a consent message from our advertising partner may appear. You can change your choice at any time through that message or the links above.</p>
+
+      <h2>7. Changes</h2>
+      <p>We may update this Cookie Policy as our use of cookies changes. The latest version will always be on this page.</p>
+
+      <h2>8. Contact</h2>
+      <p>Questions about cookies? Email <a href="mailto:enukasolomon@gmail.com">enukasolomon@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>InvoiceForge</strong> — free invoice generator. Your invoice data stays in your browser.</p>
+    <p class="footer-links">
+      <a href="index.html">Invoice tool</a> · <a href="blog.html">Guides</a> · <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+      <a href="cookies.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="refund.html">Refunds</a>
+    </p>
+    <p class="footer-links">© <span id="year"></span> Solomon. All rights reserved.</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="track.js" defer></script>
+</body>
+</html>
