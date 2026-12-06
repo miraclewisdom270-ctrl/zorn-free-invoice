@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  const STORE_KEY = "invoiceforge.saved.v1";
-  const DRAFT_KEY = "invoiceforge.draft.v1";
+  const STORE_KEY = "zorn-free-invoice.saved.v1";
+  const DRAFT_KEY = "zorn-free-invoice.draft.v1";
 
   const $ = (id) => document.getElementById(id);
   const fieldIds = [

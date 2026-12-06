@@ -1,6 +1,6 @@
 {
-  "name": "InvoiceForge — Free Invoice Generator",
-  "short_name": "InvoiceForge",
+  "name": "Zorn Free Invoice — Invoice Generator",
+  "short_name": "Zorn Invoice",
   "description": "Create professional invoices free in your browser and download them as PDF.",
   "start_url": "./",
   "scope": "./",
