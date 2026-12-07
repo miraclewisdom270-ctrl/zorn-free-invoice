@@ -2,7 +2,7 @@
 
 **Saved state:** branch `main`, folder `C:\Users\NEW USER\Downloads\make-money`
 
-> You have a complete, working website. It is **not live on Cloudflare yet**. Part 1 puts it online. Part 2 gets visitors. Part 3 makes money.
+> You have a complete, working website. It is **live on Cloudflare Pages** at https://zorn-freeinvoice.pages.dev. Part 2 gets visitors. Part 3 makes money.
 
 ---
 
@@ -79,18 +79,16 @@ npm run db:init
 
 ## 1.4 Pages project (live)
 
-The `zorn-free-invoice` Pages project is already created and deployed:
+The `zorn-freeinvoice` Pages project is connected to GitHub and deployed:
 
-- Live site: https://zorn-free-invoice.pages.dev
-- Admin: https://zorn-free-invoice.pages.dev/admin
+- Live site: https://zorn-freeinvoice.pages.dev
+- Admin: https://zorn-freeinvoice.pages.dev/admin
 
-To deploy updates after editing files:
+Pushing to GitHub auto-deploys. You can also deploy manually:
 
 ```powershell
 npm run deploy
 ```
-
-> This is a **Direct Upload** project, so a GitHub push does not auto-deploy. Run `npm run deploy` after changes. If you later want GitHub auto-deploy, create a new Pages project with **Connect to Git**.
 
 ## 1.5 Variables and secrets (already set)
 
@@ -110,19 +108,19 @@ To change the password later:
 npm run secrets "YourNewPassword"
 ```
 
-Copy the `scrypt$...` line into `ADMIN_PASSWORD_HASH` in Cloudflare (Production and Preview), then run `npm run deploy`.
+Copy the `scrypt$...` line into `ADMIN_PASSWORD_HASH` in Cloudflare (Production and Preview), then push to GitHub (or run `npm run deploy`).
 
 ## 1.6 Test everything
 
-1. Open `https://zorn-free-invoice.pages.dev` - use the generator, click **Download PDF**.
+1. Open `https://zorn-freeinvoice.pages.dev` - use the generator, click **Download PDF**.
 2. Open the Contact page and send a test message.
-3. Open `https://zorn-free-invoice.pages.dev/admin` - log in with your email + password.
+3. Open `https://zorn-freeinvoice.pages.dev/admin` - log in with your email + password.
 4. You should see your test message and stats above zero. Mark it read, then delete it.
 5. Log out and log back in.
 
 ## 1.7 Domain in the SEO files (done)
 
-`sitemap.xml` and `robots.txt` now point at `https://zorn-free-invoice.pages.dev`. When you add a custom domain, update both files and run `npm run deploy`.
+`sitemap.xml` and `robots.txt` now point at `https://zorn-freeinvoice.pages.dev`. When you add a custom domain, update both files and push (or run `npm run deploy`).
 
 ## 1.8 Optional but recommended: custom domain
 
@@ -371,11 +369,11 @@ Keep records of AdSense, affiliate, and template income. Register with FIRS as r
 - Backend: `functions/api/` (Pages Functions) + shared code in `netlify/`
 - Database schema: `db/schema.sql`
 - Cloudflare config: `wrangler.toml`
-- Admin: `https://zorn-free-invoice.pages.dev/admin`
+- Admin: `https://zorn-freeinvoice.pages.dev/admin`
 - Generate secrets: `npm run secrets "password"`
 - Apply schema to production: `npm run db:init`
 - Local dev: `npm run dev`
-- Deploy: `npm run deploy` (Direct Upload)
+- Deploy: push to GitHub (auto) or `npm run deploy`
 - Variables: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`
 - D1 binding name: `DB`
 - D1 database name: `zorn-freeinvoice`

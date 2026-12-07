@@ -1,7 +1,7 @@
 # Cloudflare Pages configuration for Zorn Free Invoice.
 # Static site: ./public   Backend (Pages Functions): ./functions
 
-name = "zorn-free-invoice"
+name = "zorn-freeinvoice"
 pages_build_output_dir = "public"
 
 # Auth uses node:crypto (scrypt, HMAC, randomUUID) and process.env.
