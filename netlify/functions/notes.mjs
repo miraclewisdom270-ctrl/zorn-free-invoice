@@ -1,5 +1,5 @@
-import { getStore } from "@netlify/blobs";
 import { currentUser, json, readJson } from "../lib/auth.mjs";
+import { getDB } from "../lib/db.mjs";
 
 export const config = {
   path: "/api/notes",
@@ -9,12 +9,14 @@ export const config = {
 export default async function handler(req) {
   if (!currentUser(req)) return json({ error: "Unauthorized" }, 401);
 
-  const store = getStore("if-admin");
+  const db = getDB();
 
   if (req.method === "GET") {
     let notes = null;
     try {
-      notes = await store.get("notes", { type: "json" });
+      notes = await db
+        .prepare("SELECT text, updatedAt FROM notes WHERE id = 1")
+        .first();
     } catch (e) {}
     if (!notes) notes = { text: "", updatedAt: null };
     return json({ notes });
@@ -27,6 +29,13 @@ export default async function handler(req) {
     text: String(body.text || "").slice(0, 20000),
     updatedAt: new Date().toISOString(),
   };
-  await store.setJSON("notes", notes);
+
+  await db
+    .prepare(
+      "INSERT INTO notes (id, text, updatedAt) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET text = excluded.text, updatedAt = excluded.updatedAt"
+    )
+    .bind(notes.text, notes.updatedAt)
+    .run();
+
   return json({ ok: true, notes });
 }

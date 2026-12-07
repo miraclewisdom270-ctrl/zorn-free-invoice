@@ -1,11 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { getStore } from "@netlify/blobs";
 import { json, readJson } from "../lib/auth.mjs";
+import { getDB } from "../lib/db.mjs";
 
 export const config = {
   path: "/api/contact",
   method: "POST",
-  rateLimit: { windowLimit: 5, windowSize: 180, aggregateBy: ["ip"] },
 };
 
 export default async function handler(req) {
@@ -26,18 +25,17 @@ export default async function handler(req) {
     return json({ error: "Please enter a valid email address." }, 400);
   }
 
-  const store = getStore("if-messages");
+  const db = getDB();
   const id = Date.now().toString() + "-" + randomUUID().slice(0, 8);
-  const record = {
-    id,
-    name,
-    email,
-    message,
-    createdAt: new Date().toISOString(),
-    read: false,
-    userAgent: String(req.headers.get("user-agent") || "").slice(0, 240),
-  };
+  const createdAt = new Date().toISOString();
+  const userAgent = String(req.headers.get("user-agent") || "").slice(0, 240);
 
-  await store.setJSON("msg/" + id, record);
+  await db
+    .prepare(
+      'INSERT INTO messages (id, name, email, message, createdAt, "read", userAgent) VALUES (?, ?, ?, ?, ?, 0, ?)'
+    )
+    .bind(id, name, email, message, createdAt, userAgent)
+    .run();
+
   return json({ ok: true });
 }

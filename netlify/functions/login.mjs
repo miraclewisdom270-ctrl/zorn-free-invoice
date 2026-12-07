@@ -22,7 +22,7 @@ export default async function handler(req) {
         error:
           "Server not configured. Add " +
           missing.join(", ") +
-          " under Netlify > Site configuration > Environment variables, then redeploy.",
+          " under Cloudflare Pages > Settings > Variables and Secrets, then redeploy.",
       },
       500
     );

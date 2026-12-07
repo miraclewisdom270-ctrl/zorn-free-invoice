@@ -1,4 +1,4 @@
-const CACHE = "zorn-free-invoice-v6";
+const CACHE = "zorn-free-invoice-v7";
 const ASSETS = [
   "./",
   "./index.html",

@@ -2,11 +2,9 @@
   "name": "zorn-free-invoice",
   "version": "1.0.0",
   "private": true,
-  "description": "Free invoice generator with a secure owner dashboard (Netlify Functions + Blobs).",
+  "type": "module",
+  "description": "Free invoice generator with a secure owner dashboard (Cloudflare Pages Functions + D1).",
   "scripts": {
     "secrets": "node scripts/generate-secrets.mjs"
-  },
-  "dependencies": {
-    "@netlify/blobs": "^11.1.12"
   }
 }

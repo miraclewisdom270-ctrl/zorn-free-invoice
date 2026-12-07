@@ -5,6 +5,12 @@ const MAX_AGE_SECONDS = 60 * 60 * 8;
 
 export function getEnv(name) {
   try {
+    if (globalThis.__CF_ENV__ && globalThis.__CF_ENV__[name] !== undefined) {
+      return globalThis.__CF_ENV__[name];
+    }
+  } catch (e) {}
+
+  try {
     if (
       globalThis.Netlify &&
       globalThis.Netlify.env &&

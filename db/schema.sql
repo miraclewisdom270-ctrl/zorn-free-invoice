@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  message TEXT NOT NULL,
+  createdAt TEXT NOT NULL,
+  "read" INTEGER NOT NULL DEFAULT 0,
+  userAgent TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_messages_createdAt ON messages (createdAt DESC);
+
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  text TEXT NOT NULL DEFAULT '',
+  updatedAt TEXT
+);
+
+CREATE TABLE IF NOT EXISTS stats (
+  key TEXT PRIMARY KEY,
+  value INTEGER NOT NULL DEFAULT 0
+);
