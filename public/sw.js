@@ -1,4 +1,4 @@
-const CACHE = "zorn-free-invoice-v7";
+const CACHE = "zorn-free-invoice-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -37,11 +37,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
 
   const url = new URL(req.url);
-  if (
-    url.pathname.startsWith("/api/") ||
-    url.pathname.startsWith("/admin") ||
-    url.pathname.startsWith("/.netlify/")
-  ) {
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) {
     return;
   }
 

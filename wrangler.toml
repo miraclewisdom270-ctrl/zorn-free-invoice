@@ -1,0 +1,25 @@
+# Cloudflare Pages configuration for Zorn Free Invoice.
+# Static site: ./public   Backend (Pages Functions): ./functions
+
+name = "zorn-free-invoice"
+pages_build_output_dir = "public"
+
+# Auth uses node:crypto (scrypt, HMAC, randomUUID) and process.env.
+# The date below is after 2026-08-04, so Node.js compatibility is on by
+# default; the flag is kept for older dashboards and is harmless.
+compatibility_date = "2026-12-07"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 database binding used by the dashboard and contact form.
+#
+# One-time setup:
+#   1. npx wrangler d1 create zorn-freeinvoice
+#   2. Copy the database_id it prints into the value below.
+#   3. npx wrangler d1 execute zorn-freeinvoice --remote --file=./db/schema.sql
+#
+# If you prefer the dashboard, remove this block and add a D1 binding named
+# "DB" under Pages project > Settings > Bindings instead.
+[[d1_databases]]
+binding = "DB"
+database_name = "zorn-freeinvoice"
+database_id = "14631df4-6c9b-4291-83d5-e597f6d15b8a"

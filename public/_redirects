@@ -1,1 +1,4 @@
-/admin /admin.html 200
+# Cloudflare Pages serves clean URLs automatically:
+#   /admin      -> admin.html  (200)
+#   /admin.html -> /admin      (308)
+# No custom redirects are needed.

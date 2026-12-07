@@ -5,6 +5,18 @@
   "type": "module",
   "description": "Free invoice generator with a secure owner dashboard (Cloudflare Pages Functions + D1).",
   "scripts": {
+    "dev": "wrangler pages dev public",
+    "db:create": "wrangler d1 create zorn-freeinvoice",
+    "db:init": "wrangler d1 execute zorn-freeinvoice --remote --file=./db/schema.sql",
+    "db:init:local": "wrangler d1 execute zorn-freeinvoice --local --file=./db/schema.sql",
+    "deploy": "wrangler pages deploy public",
     "secrets": "node scripts/generate-secrets.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261203.1": true
   }
 }
