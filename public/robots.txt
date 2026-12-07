@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://your-site.netlify.app/sitemap.xml
+Sitemap: https://zorn-free-invoice.netlify.app/sitemap.xml
