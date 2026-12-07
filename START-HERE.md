@@ -14,7 +14,7 @@
 - Backend: **Cloudflare Pages Functions** in `functions/`, storage in **Cloudflare D1** (SQLite).
 - Local tooling: `wrangler`, `wrangler.toml`, `db/schema.sql`, local dev command, deploy command.
 - SEO files: `sitemap.xml`, `robots.txt`, meta tags.
-- **Not done yet:** Cloudflare account, D1 database, Pages project, environment variables, live domain, AdSense.
+- **Not done yet:** AdSense approval (site submitted; waiting for review).
 
 **Security:** your password is never in the code. Only a scrypt hash is stored, in Cloudflare's encrypted variables. Never share the password or commit a `.dev.vars` file.
 
@@ -237,9 +237,9 @@ Do not buy Google/Meta ads until the site converts and you know your numbers. Ad
 
 1. The site must be **live**, with original content, navigation, About, Contact, and a **privacy policy** (you have these).
 2. Apply at https://adsense.google.com with your Pages URL and **Nigeria** as the payment country.
-3. Add the AdSense script to your pages' `<head>`, verify ownership, create ad units, and paste the slot IDs.
-4. Update `public/ads.txt` with the line AdSense gives you, for example:
-   `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+3. The AdSense script and responsive ad unit (slot `6421539625`) are installed on the generator, blog, article, and About pages. Verify ownership and wait for review.
+4. `public/ads.txt` is already set:
+   `google.com, pub-3407625507323738, DIRECT, f08c47fec0942fa0`
 5. Add an AdSense/cookies section to Privacy + Cookies (ask me and I'll do it).
 6. Approval can take days to weeks. Rejection is common for new or thin sites - add more original articles and reapply.
 
@@ -320,7 +320,7 @@ Keep records of AdSense, affiliate, and template income. Register with FIRS as r
 - [ ] Publish 2 articles
 - [ ] Post 5 short videos
 - [ ] Share in 5 relevant groups (no spam)
-- [ ] Apply for AdSense (or wait until 8-10 articles)
+- [x] Apply for AdSense (submitted, waiting for approval)
 - [ ] Add Google Analytics (optional)
 
 **Week 3**
