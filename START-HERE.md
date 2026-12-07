@@ -77,70 +77,52 @@ npm run db:init
 > If the tables were never created, the contact form and dashboard return **500 no such table**. This is the #1 setup mistake.
 > If you ever recreate the database, replace the ID above with the new one.
 
-## 1.4 Create the Pages project
+## 1.4 Pages project (live)
 
-1. In Cloudflare, go to **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-2. Pick the `zorn-free-invoice` repository.
-3. Build settings (Cloudflare reads `wrangler.toml`):
-   - **Framework preset:** None
-   - **Build command:** leave empty
-   - **Build output directory:** `public`
-4. Click **Save and Deploy**.
+The `zorn-free-invoice` Pages project is already created and deployed:
 
-You get a URL like `https://zorn-free-invoice.pages.dev`.
+- Live site: https://zorn-free-invoice.pages.dev
+- Admin: https://zorn-free-invoice.pages.dev/admin
 
-> The repo's `wrangler.toml` sets the output folder, the D1 binding named `DB`, and Node.js compatibility (needed for `node:crypto`).
-
-## 1.5 Create your password + add variables
-
-In PowerShell:
+To deploy updates after editing files:
 
 ```powershell
-npm run secrets "YourStrongPasswordHere"
+npm run deploy
 ```
 
-If your password contains `$`, use single quotes: `npm run secrets 'pa$$word'`.
+> This is a **Direct Upload** project, so a GitHub push does not auto-deploy. Run `npm run deploy` after changes. If you later want GitHub auto-deploy, create a new Pages project with **Connect to Git**.
 
-It prints three lines. In Cloudflare:
+## 1.5 Variables and secrets (already set)
 
-**Pages project -> Settings -> Variables and Secrets -> Add**
+These are already configured for **Production and Preview**:
 
 | Key | Value |
 |---|---|
 | `ADMIN_EMAIL` | `enukasolomon@gmail.com` |
-| `ADMIN_PASSWORD_HASH` | the `scrypt$...` line |
-| `SESSION_SECRET` | the long hex line |
+| `ADMIN_PASSWORD_HASH` | stored in Cloudflare only |
+| `SESSION_SECRET` | stored in Cloudflare only |
 
-Set each for **Production and Preview**.
+The admin password was generated for you separately. Store it in a password manager.
 
-Then: **Deployments -> Retry deployment** (or push any commit) so the values take effect.
+To change the password later:
 
-> Keep the password somewhere safe. It is never stored in the project.
+```powershell
+npm run secrets "YourNewPassword"
+```
+
+Copy the `scrypt$...` line into `ADMIN_PASSWORD_HASH` in Cloudflare (Production and Preview), then run `npm run deploy`.
 
 ## 1.6 Test everything
 
-1. Open `https://YOUR-SITE.pages.dev` - use the generator, click **Download PDF**.
+1. Open `https://zorn-free-invoice.pages.dev` - use the generator, click **Download PDF**.
 2. Open the Contact page and send a test message.
-3. Open `https://YOUR-SITE.pages.dev/admin` - log in with your email + password.
-4. You should see 1 unread message and stats above zero. Mark it read, then delete it.
+3. Open `https://zorn-free-invoice.pages.dev/admin` - log in with your email + password.
+4. You should see your test message and stats above zero. Mark it read, then delete it.
 5. Log out and log back in.
 
-## 1.7 Fix the domain in the SEO files
+## 1.7 Domain in the SEO files (done)
 
-Replace `https://zorn-freeinvoice.netlify.app` with your real `pages.dev` URL (or custom domain) in:
-
-- `public/sitemap.xml`
-- `public/robots.txt`
-
-Then:
-
-```powershell
-git add public/sitemap.xml public/robots.txt
-git commit -m "Point SEO files at Cloudflare Pages domain"
-git push
-```
-
-Cloudflare redeploys automatically. (Or send me the URL and I'll do it.)
+`sitemap.xml` and `robots.txt` now point at `https://zorn-free-invoice.pages.dev`. When you add a custom domain, update both files and run `npm run deploy`.
 
 ## 1.8 Optional but recommended: custom domain
 
@@ -326,12 +308,12 @@ Keep records of AdSense, affiliate, and template income. Register with FIRS as r
 
 **Week 1**
 
-- [ ] Push to GitHub
-- [ ] Create D1 database + apply `db/schema.sql`
-- [ ] Create Pages project + set the D1 `database_id`
-- [ ] Set variables + redeploy
-- [ ] Test site, contact form, admin
-- [ ] Fix sitemap/robots with the real URL
+- [x] Push to GitHub
+- [x] Create D1 database + apply `db/schema.sql`
+- [x] Create Pages project + set the D1 `database_id`
+- [x] Set variables + deploy
+- [x] Test site, contact form, admin
+- [x] Point sitemap/robots at the real URL
 - [ ] Google Search Console + Bing -> submit sitemap
 - [ ] Create TikTok / Instagram / LinkedIn / Pinterest accounts
 
@@ -389,13 +371,14 @@ Keep records of AdSense, affiliate, and template income. Register with FIRS as r
 - Backend: `functions/api/` (Pages Functions) + shared code in `netlify/`
 - Database schema: `db/schema.sql`
 - Cloudflare config: `wrangler.toml`
-- Admin: `https://YOUR-SITE.pages.dev/admin`
+- Admin: `https://zorn-free-invoice.pages.dev/admin`
 - Generate secrets: `npm run secrets "password"`
 - Apply schema to production: `npm run db:init`
 - Local dev: `npm run dev`
-- Deploy: push to GitHub (auto) or `npm run deploy`
+- Deploy: `npm run deploy` (Direct Upload)
 - Variables: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`
 - D1 binding name: `DB`
+- D1 database name: `zorn-freeinvoice`
 
 ---
 

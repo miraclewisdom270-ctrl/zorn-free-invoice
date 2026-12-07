@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/</loc>
+    <loc>https://zorn-free-invoice.pages.dev/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/blog.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/blog</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/blog/how-to-write-an-invoice.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/blog/how-to-write-an-invoice</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/blog/invoice-template-nigeria.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/blog/invoice-template-nigeria</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/blog/invoice-vs-receipt-vs-quote.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/blog/invoice-vs-receipt-vs-quote</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/about.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/about</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/contact.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/contact</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/privacy.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/privacy</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/terms.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/terms</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/cookies.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/cookies</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/disclaimer.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/disclaimer</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://zorn-freeinvoice.netlify.app/refund.html</loc>
+    <loc>https://zorn-free-invoice.pages.dev/refund</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
