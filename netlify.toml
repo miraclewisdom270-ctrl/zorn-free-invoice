@@ -4,6 +4,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # ADMIN_EMAIL is the public contact address shown across the site
+  # (contact page, legal pages, placeholders), so secrets scanning would
+  # otherwise flag it and fail every build. The password hash and session
+  # secret are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_EMAIL"
 
 # Admin pages must never be indexed and should not be cached.
 [[headers]]
